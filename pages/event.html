@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holiday Buddy</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header id="header">
+        <p>Holiday Buddy</p>
+        <nav id="nav-section">
+            <a href="../index.html">Home</a>
+            <a href="../pages/explore.html">Explore</a>
+            <a href="../pages/favourites.html">Favourites</a>
+            <a href="../pages/event.html">My Events</a>
+        </nav>
+    </header>
+
+
+    <section id="event">
+    <h2>My Events</h2>
+    <p class="event-tag">Every Special Date Deserves a Place in Your Calendar.</p>
+
+    <form id="eventForm">
+        <label for="eventName">Event Name</label>
+        <input type="text" id="eventName" placeholder="Enter event name">
+
+        <label for="eventDate">Event Date</label>
+        <input type="date" id="eventDate">
+
+        <label for="eventCategory">Category</label>
+        <select id="eventCategory">
+            <option value="">Select Category</option>
+            <option value="Birthday">Birthday</option>
+            <option value="Anniversary">Anniversary</option>
+            <option value="Personal">Personal</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label for="eventDescription">Description</label>
+        <textarea id="eventDescription"
+            placeholder="Enter description (optional)"></textarea>
+
+        <button type="submit">Save Event</button>
+        <p id="eventMessage"></p>
+    </form>
+
+    <h2>My Saved Events</h2>
+    <div id="eventContainer"></div>
+</section>
+
+    <footer id="footer">
+        <p>Copyright&copy;2026;Designed by SK Akshaya</p>
+        </footer>
+<script type="module" src="../js/event.js"></script>
+</body>
+</html>
