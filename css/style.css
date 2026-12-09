@@ -158,16 +158,13 @@ pre{
 }
 
 .date {
-    background: var(--accent-secondary);
     border: 1px solid var(--background);
-    color: var(--brand);
     padding: 8px;
     border-radius: 10px;
 }
 
 #holidayContainer,
-#favoriteContainer,
-#eventContainer {
+#favoriteContainer{
     width: 100%;
     display: grid;
     grid-template-columns: 1fr;
@@ -176,7 +173,7 @@ pre{
 }
 
 .holiday-card {
-    background: var(--accent);
+    background:var(--accent);
     padding: 15px;
     border-radius: 10px;
 }
@@ -197,6 +194,9 @@ pre{
 .favorite-item h3::after {
     content: "❖";
 }
+.holiday-card h3{
+    color: var(--brand);
+}
 
 .holiday-card p {
     color: var(--text-primary);
@@ -204,7 +204,7 @@ pre{
 
 .holiday-card button {
     background: var(--brand);
-    color: var(--accent);
+    color: white;
     font-size: 1rem;
     border-radius: 20px;
     border: 1px solid var(--brand);
@@ -223,18 +223,23 @@ pre{
 }
 
 #favourites h2 {
-    background: var(--accent);
-    color: var(--brand);
+    color: var(--background);
 }
-
+#favourites span{
+    color: var(--accent);
+}
 .favorite-item {
-    background: var(--accent-secondary);
-    padding: 15px;
+    background: var(--background);
+    border: 2px solid var(--accent);
+    padding: 5px;
     border-radius: 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
     color: var(--brand);
+}
+.favorite-item h3{
+    color: var(--accent);
 }
 
 .favorite-item button {
@@ -257,7 +262,9 @@ pre{
 }
 
 #event h2 {
-    background: var(--text-primary);
+    color: var(--brand);
+}
+#event span{
     color: var(--accent);
 }
 
@@ -286,9 +293,9 @@ pre{
 #eventForm select,
 #eventForm textarea {
     padding: 10px;
-    background: var(--accent-secondary);
-    border: 1px solid var(--accent-secondary);
-    border-radius: 20px;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 5px;
     width: 100%;
 }
 
@@ -306,16 +313,39 @@ textarea::placeholder {
     cursor: pointer;
 }
 
+#eventContainer{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    max-width: 800px;
+    margin: auto;
+}
+.event-heading{
+    display: flex;
+    gap:10px;
+    align-items: center;
+    color: var(--accent);
+}.event-heading p:last-of-type{
+    color: var(--background);
+    margin-left: auto;
+}
+.event-dd{
+    display: grid;
+    color: var(--background);
+    margin-top: 1px;
+    margin-bottom: 1px;
+}
+
 .event-card {
     background: var(--brand);
     color: var(--accent);
-    padding: 15px;
+    padding: 5px;
     border-radius: 10px;
 }
 
 .event-card button {
     max-width: 120px;
-    background: var(--accent-secondary);
+    background: var(--accent);
     padding: 10px;
     color: var(--brand);
     border-radius: 20px;
@@ -430,3 +460,31 @@ footer {
     text-align: center;
 }
 
+
+
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 10px;
+}
+.pagination button {
+    background: var(--brand);
+    color: var(--accent);
+    border: 1px solid var(--accent-secondary);
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.pagination button.active {
+    background: var(--accent);
+    color: var(--brand);
+    font-weight: bold;
+}
+.pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}

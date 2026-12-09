@@ -34,23 +34,30 @@ function displayEvents() {
     }
     events.forEach(data => {
         const card = document.createElement("div");
+        const headingCard=document.createElement("div");
         card.className = "event-card";
+        const descriptionCard=document.createElement("div");
+        descriptionCard.className = "event-dd";
+        headingCard.className="event-heading";
         const h3 = document.createElement("h3");
         h3.textContent = data.name;
         const p1 = document.createElement("p");
-        p1.textContent = `Date: ${data.date}`;
+        p1.textContent = `${data.date}`;
         const p2 = document.createElement("p");
-        p2.textContent = `Category: ${data.category}`;
+        p2.textContent = `- ${data.category}`;
         const p3 = document.createElement("p");
         p3.textContent = `Description: ${data.description || "N/A"}`;
         const deleteBtn = document.createElement("button");
-        deleteBtn.textContent = "Remove";
+        deleteBtn.textContent = "✖";
         deleteBtn.addEventListener("click", () => {
             deleteEvent(data.id);
             displayEvents();
         });
-        card.append(h3, p1, p2, p3, deleteBtn);
+        card.append(descriptionCard);
+        headingCard.append(h3,p2,p1,deleteBtn);
+        descriptionCard.append(headingCard,p3);
         eventContainer.appendChild(card);
+        
     });
 }
 

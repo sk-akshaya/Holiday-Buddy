@@ -1,4 +1,8 @@
 import { addFavorite } from "./storage.js";
+const pagination = document.getElementById("holidayPagination");
+let currentPage = 1;
+const itemsPerPage = 4;
+let allHolidays = [];
 const Base_url="https://date.nager.at/api/v3/PublicHolidays/2027/US";
 export async function getData() {
     try{
@@ -16,8 +20,10 @@ export async function getData() {
 
 const holiday=document.getElementById("holidayContainer");
 export async function displayHoliday(){
-    const display=await getData();
-    createHolidayCards(display);
+    const display = await getData();
+    allHolidays = display;
+    currentPage = 1;
+    createHolidayCards(allHolidays);
 }
 
 displayHoliday();
@@ -29,15 +35,21 @@ dateFilter.addEventListener("change", async () => {
     const filteredHolidays = getDate.filter(date => {
         return date.date === selectedDate;
     });
+    currentPage = 1;
     createHolidayCards(filteredHolidays);
 });
 function createHolidayCards(holidays) {
     holiday.innerHTML = "";
+    pagination.innerHTML = "";
     if (holidays.length === 0) {
         holiday.textContent = "No holidays found for this date.";
         return;
     }
-    holidays.forEach(data=>{
+    const totalPages = Math.ceil(holidays.length / itemsPerPage);
+    const start = (currentPage - 1) * itemsPerPage;
+    const end = start + itemsPerPage;
+    const paginatedHolidays = holidays.slice(start, end);
+    paginatedHolidays.forEach(data => {
         const card=document.createElement("div")
         card.className=("holiday-card");
         holiday.appendChild(card);
@@ -58,7 +70,47 @@ function createHolidayCards(holidays) {
             favBtn.textContent = "❤︎";
     });
         card.appendChild(favBtn);
-        card.appendChild(favBtn);
     });
+    if (totalPages > 1) {
+    const prev = document.createElement("button");
+    prev.textContent = "Previous";
+    prev.disabled = currentPage === 1;
+
+    prev.addEventListener("click", () => {
+        currentPage--;
+        createHolidayCards(holidays);
+    });
+
+    pagination.appendChild(prev);
+
+    for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement("button");
+        btn.textContent = i;
+
+        if (currentPage === i) {
+            btn.classList.add("active");
+        }
+
+        btn.addEventListener("click", () => {
+            currentPage = i;
+            createHolidayCards(holidays);
+        });
+
+        pagination.appendChild(btn);
+    }
+
+    const next = document.createElement("button");
+    next.textContent = "Next";
+    next.disabled = currentPage === totalPages;
+
+    next.addEventListener("click", () => {
+        currentPage++;
+        createHolidayCards(holidays);
+    });
+
+    pagination.appendChild(next);
 }
+}
+
+
 
