@@ -21,7 +21,7 @@ form.addEventListener("submit", function(e) {
     };
 
     addEvent(event);
-    message.textContent = "Event saved successfully! ❤️";
+    message.textContent = "Event saved successfully! ";
     form.reset();
     displayEvents();
 });

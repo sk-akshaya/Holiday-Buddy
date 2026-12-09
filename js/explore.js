@@ -23,7 +23,6 @@ export async function displayHoliday(){
 displayHoliday();
 
 const dateFilter = document.getElementById("dateFilter");
-
 dateFilter.addEventListener("change", async () => {
     const selectedDate = dateFilter.value;
     const getDate = await getData();
