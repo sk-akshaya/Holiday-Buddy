@@ -50,7 +50,7 @@ body {
     color: var(--accent);
 }
 
-#home-page, #explore-page, #favourite-page, #event-page {
+#home-page, #explore-page, #favourite-page, #event-page, #destination-page {
     background-color: var(--accent);
     padding: 5px;
     border-radius: 3px;
@@ -140,7 +140,8 @@ pre {
 
 #explore h2,
 #favourites h2,
-#event h2 {
+#event h2,
+#destination h2{
     font-size: 2em;
     margin-bottom: 10px;
     width: 100%;
@@ -154,7 +155,7 @@ pre {
     color: var(--brand);
 }
 
-#explore span {
+span {
     color: var(--accent);
 }
 
@@ -578,6 +579,47 @@ textarea::placeholder {
     opacity: 0.4;
     cursor: not-allowed;
 }
+
+
+
+#destination{
+    background: var(--background);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 10px;
+}
+#input-destination{
+    width: 100%;
+    width: 300px;
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid var(--brand-dark);
+    background: var(--brand-dark);
+    color: var(--accent);
+}
+
+#input-destination::placeholder {
+    color: var(--accent);
+}
+
+#searchDest {
+    background: var(--accent);
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    font-size: 20px;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+}
+
+#searchDest:hover {
+    background-color: var(--brand);
+    color: var(--accent);
+    border: 1px solid var(--brand);
+}
+
 
 
 
