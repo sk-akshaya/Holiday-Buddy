@@ -22,19 +22,27 @@ function showFavoritePage() {
     favorites.slice(start, end).forEach(data => {
         const card = document.createElement("div");
         card.className = "favorite-item";
+        const headingCard = document.createElement("div");
+        headingCard.className = "favorite-heading";
+        const dateCard = document.createElement("div");
+        dateCard.className = "favorite-date";
         const h3 = document.createElement("h3");
         h3.textContent = data.name;
         const p1 = document.createElement("p");
-        p1.textContent = `Date: ${data.date}`;
+        p1.textContent = `${data.date}`;
         const p2 = document.createElement("p");
-        p2.textContent = `Country: ${data.countryCode}`
+        p2.textContent = `- ${data.countryCode}`
         const removeBtn = document.createElement("button");
-        removeBtn.textContent = "Remove";
+        removeBtn.textContent = "✖";
+        removeBtn.type = "button";
+        removeBtn.setAttribute("aria-label", `Remove ${data.name} from favourites`);
         removeBtn.addEventListener("click", () => {
             removeFavorite(data.name, data.date);
             displayFavorites();
         });
-        card.append(h3, p1, p2, removeBtn);
+        headingCard.append(h3, p2);
+        dateCard.append(p1, removeBtn);
+        card.append(headingCard, dateCard);
         favoriteContainer.appendChild(card);
     });
     createFavoritePagination(totalPages);

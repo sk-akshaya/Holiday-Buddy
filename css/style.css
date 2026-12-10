@@ -10,13 +10,16 @@
 
 * {
     box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
 }
 
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    color: var(--background);
+    color: var(--text-primary);
 }
+
+
 
 
 #header {
@@ -43,20 +46,37 @@ body {
     color: var(--brand);
 }
 
+#header a:hover {
+    color: var(--accent);
+}
+
+#home-page, #explore-page, #favourite-page, #event-page {
+    background-color: var(--accent);
+    padding: 5px;
+    border-radius: 3px;
+}
+
 #header p {
     color: var(--accent);
     font-weight: bold;
     margin: 0;
 }
 
+
+
 .hero {
     display: flex;
     flex-direction: column;
-    flex-wrap: wrap;
-    background: var(--background);
-    color: var(--brand-dark);
-    font-size: 1.2rem;
-    padding: 30px 15px;
+    gap: 20px;
+    min-height: 50vh;
+    padding: 25px 15px;
+}
+
+img {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    border-radius: 15px;
 }
 
 .hero h1,
@@ -64,8 +84,10 @@ body {
 .hero a
 .hero pre {
     margin: 10px 0;
+    color: var(--brand);
 }
-pre{
+
+pre {
     margin-top: 1px;
     margin-bottom: 2px;
     color: var(--accent);
@@ -88,8 +110,15 @@ pre{
     color: var(--brand);
     font-weight: bold;
 }
-.hero a:last-of-type{
+
+.hero a:last-of-type {
     background: var(--background);
+}
+
+.hero a:hover {
+    background-color: var(--brand);
+    color: var(--accent);
+    transform: translateY(-5px);
 }
 
 .home-button {
@@ -97,6 +126,8 @@ pre{
     flex-wrap: wrap;
     gap: 10px;
 }
+
+
 
 #explore {
     background: var(--background);
@@ -106,14 +137,11 @@ pre{
     align-items: center;
     padding: 20px 10px;
 }
-#features span{
-    color: var(--accent);
-}
 
 #explore h2,
 #favourites h2,
 #event h2 {
-    font-size: 1.5em;
+    font-size: 2em;
     margin-bottom: 10px;
     width: 100%;
     max-width: 300px;
@@ -121,10 +149,12 @@ pre{
     border-radius: 2px;
     padding: 10px;
 }
-#explore h2{
+
+#explore h2 {
     color: var(--brand);
 }
-#explore span{
+
+#explore span {
     color: var(--accent);
 }
 
@@ -134,6 +164,9 @@ pre{
     color: var(--text-secondary);
 }
 
+
+
+
 #input-search {
     width: 100%;
     width: 300px;
@@ -141,6 +174,7 @@ pre{
     border-radius: 20px;
     border: 1px solid var(--brand-dark);
     background: var(--brand-dark);
+    color: var(--accent);
 }
 
 #input-search::placeholder {
@@ -157,44 +191,55 @@ pre{
     cursor: pointer;
 }
 
+#searchBtn:hover {
+    background-color: var(--brand);
+    color: var(--accent);
+    border: 1px solid var(--brand);
+}
+
 .date {
     border: 1px solid var(--background);
     padding: 8px;
     border-radius: 10px;
 }
 
+
+
+
 #holidayContainer,
-#favoriteContainer{
-    width: 100%;
+#favoriteContainer {
     display: grid;
     grid-template-columns: 1fr;
     gap: 15px;
-    padding: 10px;
+    max-width: 800px;
+    margin: auto;
 }
 
 .holiday-card {
-    background:var(--accent);
+    background: var(--accent);
     padding: 15px;
     border-radius: 10px;
 }
 
-.holiday-card h3,
-.holiday-card p,
-.favorite-item h3,
-.favorite-item p {
-    text-align: center;
+.holiday-card:hover {
+    transform: translateY(-8px);
 }
 
-.holiday-card h3::before,
-.favorite-item h3::before {
-    content: "❖";
+.holiday-heading, .favorite-heading {
+    display: flex;
+    align-items: center;
 }
 
-.holiday-card h3::after,
-.favorite-item h3::after {
-    content: "❖";
+.holiday-date, .favorite-date {
+    display: flex;
+    align-items: center;
 }
-.holiday-card h3{
+
+.holiday-date button {
+    margin-left: auto;
+}
+
+.holiday-card h3 {
     color: var(--brand);
 }
 
@@ -212,6 +257,13 @@ pre{
     cursor: pointer;
 }
 
+.highlight {
+    color: red !important;
+}
+
+
+
+
 #favourites {
     background: var(--brand);
     display: flex;
@@ -225,32 +277,43 @@ pre{
 #favourites h2 {
     color: var(--background);
 }
-#favourites span{
+
+#favourites span {
     color: var(--accent);
 }
+
 .favorite-item {
-    background: var(--background);
+    max-width: 100%;
+    background: var(--accent);
     border: 2px solid var(--accent);
     padding: 5px;
     border-radius: 10px;
     display: flex;
     flex-direction: column;
-    align-items: center;
     color: var(--brand);
 }
-.favorite-item h3{
-    color: var(--accent);
+
+.favorite-item:hover {
+    transform: translateY(-8px);
 }
 
-.favorite-item button {
-    max-width: 120px;
-    background: var(--brand);
-    padding: 10px 15px;
-    color: var(--accent);
-    border-radius: 20px;
-    border: 1px solid var(--brand);
-    cursor: pointer;
+.favorite-item h3 {
+    color: var(--brand);
 }
+
+.favorite-date button {
+    color: var(--accent);
+    background-color: var(--brand);
+    font-size: 1rem;
+    border-radius: 20px;
+    border: 1px solid var(--accent);
+    padding: 8px 15px;
+    cursor: pointer;
+    margin-left: auto;
+    max-width: 50px;
+}
+
+
 
 #event {
     background: var(--background);
@@ -264,7 +327,8 @@ pre{
 #event h2 {
     color: var(--brand);
 }
-#event span{
+
+#event span {
     color: var(--accent);
 }
 
@@ -280,6 +344,9 @@ pre{
     font-weight: bold;
     font-style: italic;
 }
+
+
+
 
 #eventForm {
     display: grid;
@@ -299,6 +366,10 @@ pre{
     width: 100%;
 }
 
+#eventForm button:hover {
+    transform: translateY(8px);
+}
+
 input::placeholder,
 textarea::placeholder {
     color: var(--brand);
@@ -313,23 +384,31 @@ textarea::placeholder {
     cursor: pointer;
 }
 
-#eventContainer{
+
+
+
+#eventContainer {
     display: grid;
     grid-template-columns: 1fr;
     gap: 15px;
     max-width: 800px;
     margin: auto;
+    color: var(--text-primary);
 }
-.event-heading{
+
+.event-heading {
     display: flex;
-    gap:10px;
+    gap: 10px;
     align-items: center;
     color: var(--accent);
-}.event-heading p:last-of-type{
+}
+
+.event-heading p:last-of-type {
     color: var(--background);
     margin-left: auto;
 }
-.event-dd{
+
+.event-dd {
     display: grid;
     color: var(--background);
     margin-top: 1px;
@@ -343,21 +422,32 @@ textarea::placeholder {
     border-radius: 10px;
 }
 
+.event-card:hover {
+    transform: translateY(-8px);
+}
+
 .event-card button {
     max-width: 120px;
-    background: var(--accent);
+    background: var(--brand);
     padding: 10px;
-    color: var(--brand);
+    color: var(--accent);
     border-radius: 20px;
     border: 1px solid var(--brand);
     cursor: pointer;
 }
+
+
+
 
 #features {
     background: var(--background);
     color: var(--brand);
     padding: 30px 15px;
     text-align: center;
+}
+
+#features span {
+    color: var(--accent);
 }
 
 #features h2,
@@ -406,10 +496,17 @@ textarea::placeholder {
     margin-top: 15px;
 }
 
+.feature-card:hover {
+    transform: translateY(-8px);
+}
+
 .feature-card a:hover {
     background: var(--background);
     color: var(--brand);
 }
+
+
+
 
 #why-us {
     background: var(--brand);
@@ -421,7 +518,8 @@ textarea::placeholder {
 #why-us h2 {
     color: var(--background);
 }
-#why-us span{
+
+#why-us span {
     color: var(--accent);
 }
 
@@ -449,17 +547,6 @@ textarea::placeholder {
     margin-top: 35px;
 }
 
-footer {
-    background: var(--brand-dark);
-    color: var(--accent);
-    padding: 10px;
-    margin-top: 5px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-
 
 
 
@@ -471,6 +558,7 @@ footer {
     gap: 8px;
     padding: 20px 10px;
 }
+
 .pagination button {
     background: var(--brand);
     color: var(--accent);
@@ -479,12 +567,28 @@ footer {
     border-radius: 8px;
     cursor: pointer;
 }
+
 .pagination button.active {
     background: var(--accent);
     color: var(--brand);
     font-weight: bold;
 }
+
 .pagination button:disabled {
     opacity: 0.4;
     cursor: not-allowed;
+}
+
+
+
+
+footer {
+    background: var(--brand-dark);
+    color: var(--background);
+    padding: 10px;
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 }
