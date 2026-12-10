@@ -563,7 +563,7 @@ textarea::placeholder {
 .pagination button {
     background: var(--brand);
     color: var(--accent);
-    border: 1px solid var(--accent-secondary);
+    border: 1px solid var(--brand);
     padding: 8px 12px;
     border-radius: 8px;
     cursor: pointer;
@@ -620,6 +620,49 @@ textarea::placeholder {
     border: 1px solid var(--brand);
 }
 
+#destinationContainer {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.destination-card {
+    background: var(--accent);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.destination-card:hover {
+    transform: translateY(-5px);
+}
+
+.destination-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.destination-card h3 {
+    font-size: 18px;
+    color: var(--text-primary);
+    margin: 15px 15px 8px;
+}
+
+.destination-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin: 8px 15px;
+}
+
+#apiStatus {
+    text-align: center;
+    margin: 20px 0;
+    color: var(--text-secondary);
+}
 
 
 

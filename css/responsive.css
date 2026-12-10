@@ -33,6 +33,21 @@
     #eventForm {
         max-width: 450px;
     }
+        .destination-section {
+        padding: 40px 6%;
+    }
+
+    .destination-search {
+        flex-direction: row;
+    }
+
+    .destination-search button {
+        width: auto;
+    }
+
+    #destinationContainer {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media (min-width: 900px) {
@@ -69,6 +84,13 @@
 
     .benefits {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .destination-section {
+        padding: 50px 8%;
+    }
+
+    #destinationContainer {
+        grid-template-columns: repeat(4, 1fr);
     }
 }
 
