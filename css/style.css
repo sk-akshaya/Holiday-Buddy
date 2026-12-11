@@ -657,7 +657,23 @@ textarea::placeholder {
     color: var(--text-secondary);
     margin: 8px 15px;
 }
+.destination-card a {
+    display: inline-block;
+    margin: 10px 15px 15px;
+    padding: 10px 18px;
+    background: var(--brand);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
 
+.destination-card a:hover {
+    background: var(--brand);
+    transform: translateY(-2px);
+}
 #apiStatus {
     text-align: center;
     margin: 20px 0;
