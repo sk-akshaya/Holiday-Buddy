@@ -26,14 +26,13 @@ export async function getData() {
 
 export async function displayHoliday() {
     try {
-        apiStatus.textContent = "Loading holidays...";
+        apiStatus.textContent = "";
         holiday.innerHTML = "";
         pagination.innerHTML = "";
         const display = await getData();
         allHolidays = display;
         filteredHolidays = allHolidays;
         currentPage = 1;
-        apiStatus.textContent = "Holidays loaded successfully!";
         createHolidayCards(filteredHolidays);
     } catch (e) {
         apiStatus.textContent = "Unable to load holidays. Please check your internet connection and try again.";

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holiday Buddy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+    <header id="header">
+        <p>Holiday Buddy</p>
+        <nav id="nav-section">
+            <a href="../index.html">Home</a>
+            <a href="../pages/explore.html">Explore</a>
+            <a href="../pages/destination.html"  id="destination-page">Destination</a>
+            <a href="../pages/favourites.html">Favourites</a>
+            <a href="../pages/event.html">My Events</a>
+        </nav>
+    </header>
+
+<section id="destination">
+    <h2>Explore <span>Destination!</span></h2>
+    <p class="tag">Explore upcoming holidays and discover special days worth celebrating.
+Plan ahead, save your favourites, and make every holiday memorable!</p>
+    <div id="searchDestination">
+        <input id="input-destination" type="text" placeholder="Explore By Destinations...">
+        <button id="searchDest">⌕</button></div>
+
+        <p id="apiStatus"></p>
+        <div id="destinationContainer"></div>
+        <div id="DestinationPagination" class="pagination"></div>
+    </section>
+
+
+
+
+
+    <footer id="footer">
+        <p>Copyright&copy;2026;Designed by SK Akshaya</p>
+        
+    </footer>  
+<script type="module" src="../js/destination.js"></script>
+</body>
+</html>
