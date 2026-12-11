@@ -1,5 +1,3 @@
-4. Write a complete README (description, live demo link, at least 3 screenshots, features, tech stack, folder structure, how to run, testing, future improvements, author).
-
 # Holiday Buddy 🌍
 
 **Discover holidays, save special dates, and explore exciting travel destinations!**
