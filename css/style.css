@@ -58,8 +58,12 @@ body {
 
 #header p {
     color: var(--accent);
+    font-size: 2rem;
     font-weight: bold;
     margin: 0;
+}
+#header span{
+    color: var(--brand);
 }
 
 
